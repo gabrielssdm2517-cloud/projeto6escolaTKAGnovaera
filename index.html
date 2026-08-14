@@ -1,0 +1,130 @@
+<!DOCTYPE html> <!-- Define a estrutura do documento HTML5 -->
+<html lang="pt-BR"> <!-- Define a linguagem da página como português do Brasil -->
+<head> <!-- Cabeçalho do HTML contendo metadados -->
+  <meta charset="UTF-8"> <!-- Define a codificação de caracteres UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta a visualização para dispositivos móveis -->
+  <title>Colégio TKAG Nova Era - Portal do Aluno</title> <!-- Título da aba do navegador -->
+  
+  <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-08-13 at 20.24.31.jpeg"> <!-- Ícone da aba -->
+  
+  <link rel="stylesheet" href="style.css"> <!-- Importação da folha de estilos CSS -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Corpo da página -->
+
+  <header> <!-- Cabeçalho principal do site -->
+    <div class="header-content"> <!-- Container de conteúdo do cabeçalho -->
+      <img src="/imagem/logo.jpg" alt="Logo Colégio TKAG Nova Era" class="header-logo"> <!-- Imagem do logotipo -->
+      <div> <!-- Div para títulos -->
+        <h1>Colégio TKAG Nova Era</h1> <!-- Nome do colégio -->
+        <p>Portal Acadêmico</p> <!-- Subtítulo -->
+      </div> <!-- Fim da div de títulos -->
+    </div> <!-- Fim do container do cabeçalho -->
+  </header> <!-- Fim do cabeçalho principal -->
+
+  <main class="container" id="login-card"> <!-- Cartão de login e cadastro -->
+    <h2 id="auth-title">Acesso do Aluno</h2> <!-- Título da seção de autenticação -->
+    
+    <form id="login-form"> <!-- Formulário de login -->
+      <div class="form-group"> <!-- Grupo do campo RM -->
+        <label for="rm">RM (Código do Aluno):</label> <!-- Rótulo para RM -->
+        <input type="text" id="rm" placeholder="Ex: 12345" required> <!-- Campo de texto do RM -->
+      </div> <!-- Fim do grupo do RM -->
+      <div class="form-group"> <!-- Grupo do campo Senha -->
+        <label for="password">Senha:</label> <!-- Rótulo para Senha -->
+        <input type="password" id="password" placeholder="Digite sua senha" required> <!-- Campo de entrada de senha -->
+      </div> <!-- Fim do grupo de senha -->
+      
+      <div class="form-group checkbox-group"> <!-- Grupo de opção "Lembrar-me" -->
+        <input type="checkbox" id="remember-me"> <!-- Caixa de seleção salvar login -->
+        <label for="remember-me">Salvar meu login e senha</label> <!-- Rótulo do checkbox -->
+      </div> <!-- Fim do grupo checkbox -->
+
+      <button type="submit" class="btn-primary">Entrar</button> <!-- Botão de confirmação de login -->
+      <p class="switch-text">Não tem conta? <button type="button" class="btn-link" id="btn-show-register">Cadastrar-se</button></p> <!-- Alternar para cadastro -->
+    </form> <!-- Fim do formulário de login -->
+
+    <form id="register-form" style="display: none;"> <!-- Formulário de registro oculto por padrão -->
+      <div class="form-group"> <!-- Grupo Nome Completo -->
+        <label for="reg-name">Nome Completo:</label> <!-- Rótulo para nome -->
+        <input type="text" id="reg-name" placeholder="Ex: Maria Silva" required> <!-- Campo de nome -->
+      </div> <!-- Fim do grupo Nome -->
+      <div class="form-group"> <!-- Grupo Série/Turma -->
+        <label for="reg-grade">Série / Turma:</label> <!-- Rótulo para série -->
+        <input type="text" id="reg-grade" placeholder="Ex: 1º Ano - Ensino Médio" required> <!-- Campo de série -->
+      </div> <!-- Fim do grupo Série -->
+      <div class="form-group"> <!-- Grupo RM cadastro -->
+        <label for="reg-rm">Crie seu RM (Código):</label> <!-- Rótulo de criação do RM -->
+        <input type="text" id="reg-rm" placeholder="Ex: 54321" required> <!-- Campo de entrada do RM -->
+      </div> <!-- Fim do grupo RM -->
+      <div class="form-group"> <!-- Grupo Senha cadastro -->
+        <label for="reg-password">Crie sua Senha:</label> <!-- Rótulo de senha do cadastro -->
+        <input type="password" id="reg-password" placeholder="Digite uma senha" required> <!-- Campo de senha -->
+      </div> <!-- Fim do grupo Senha -->
+      <button type="submit" class="btn-primary">Finalizar Cadastro</button> <!-- Botão para criar conta -->
+      <p class="switch-text">Já possui conta? <button type="button" class="btn-link" id="btn-show-login">Fazer Login</button></p> <!-- Alternar para login -->
+    </form> <!-- Fim do formulário de registro -->
+  </main> <!-- Fim da seção principal de autenticação -->
+
+  <main class="container" id="student-portal"> <!-- Seção do perfil do aluno -->
+    <h2>Área do Aluno</h2> <!-- Título do perfil -->
+    
+    <div class="profile-photo-container"> <!-- Container da foto de perfil -->
+      <img id="avatar" class="profile-img" src="https://via.placeholder.com/150" alt="Foto do Aluno"> <!-- Imagem de perfil -->
+      
+      <div class="photo-actions"> <!-- Ações da foto de perfil -->
+        <input type="file" id="file-input" accept="image/*" style="display: none;"> <!-- Input para upload de foto -->
+        <button class="btn-secondary" id="btn-upload">Enviar Arquivo</button> <!-- Botão selecionar imagem -->
+        <button class="btn-secondary" id="btn-webcam">Usar Câmera</button> <!-- Botão abrir câmera -->
+      </div> <!-- Fim das ações da foto -->
+
+      <video id="video" autoplay></video> <!-- Elemento de exibição da câmera -->
+      <button id="btn-capture" class="btn-primary" style="display: none;">Tirar Foto</button> <!-- Botão para tirar foto da câmera -->
+      <canvas id="canvas" style="display: none;"></canvas> <!-- Elemento canvas para captura da foto -->
+    </div> <!-- Fim do container da foto -->
+
+    <div class="student-info"> <!-- Container de informações do aluno -->
+      <p><strong>Nome:</strong> <span id="student-name">--</span></p> <!-- Exibição do nome -->
+      <p><strong>RM:</strong> <span id="student-rm">--</span></p> <!-- Exibição do RM -->
+      <p><strong>Série:</strong> <span id="student-grade">--</span></p> <!-- Exibição da série -->
+    </div> <!-- Fim do container de informações -->
+
+    <button id="btn-toggle-report" class="btn-primary">Ver Boletim</button> <!-- Botão para ver boletim -->
+    <button id="btn-logout" class="btn-secondary" style="margin-top: 10px; width: 100%;">Sair da Conta</button> <!-- Botão de logout -->
+  </main> <!-- Fim da seção do perfil -->
+
+  <main class="container container-large" id="report-page" style="display: none;"> <!-- Seção do boletim -->
+    <h2>Boletim Escolar</h2> <!-- Título do boletim -->
+    
+    <div class="student-info"> <!-- Container de dados do aluno no boletim -->
+      <p><strong>Aluno(a):</strong> <span id="report-student-name">--</span></p> <!-- Nome no boletim -->
+      <p><strong>RM:</strong> <span id="report-student-rm">--</span> | <strong>Série:</strong> <span id="report-student-grade">--</span></p> <!-- RM e Série no boletim -->
+    </div> <!-- Fim dos dados do aluno -->
+
+    <div class="table-responsive"> <!-- Container responsivo para a tabela -->
+      <table id="report-table"> <!-- Tabela com notas -->
+        <thead> <!-- Cabeçalho da tabela -->
+          <tr> <!-- Linha de títulos das colunas -->
+            <th>Matéria</th> <!-- Coluna de matérias -->
+            <th>1º Bim</th> <!-- Coluna do 1º Bimestre -->
+            <th>2º Bim</th> <!-- Coluna do 2º Bimestre -->
+            <th>3º Bim</th> <!-- Coluna do 3º Bimestre -->
+            <th>4º Bim</th> <!-- Coluna do 4º Bimestre -->
+            <th>Média</th> <!-- Coluna de Média das notas -->
+            <th>Situação</th> <!-- Coluna da Situação final -->
+          </tr> <!-- Fim da linha -->
+        </thead> <!-- Fim do cabeçalho da tabela -->
+        <tbody id="report-tbody"> <!-- Corpo dinâmico carregado do Firestore -->
+        </tbody> <!-- Fim do corpo da tabela -->
+      </table> <!-- Fim da tabela -->
+    </div> <!-- Fim do container responsivo -->
+
+    <button id="btn-back-profile" class="btn-secondary" style="margin-top: 20px;">Voltar ao Perfil</button> <!-- Botão para retornar ao perfil -->
+  </main> <!-- Fim da seção de boletim -->
+
+  <!-- SDK do Firebase Compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <script src="script.js"></script> <!-- Arquivo principal de lógica JS -->
+</body> <!-- Fim do corpo -->
+</html>

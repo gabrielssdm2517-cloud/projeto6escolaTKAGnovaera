@@ -1,0 +1,235 @@
+:root { /* Variáveis globais do CSS */
+  --primary-color: #1e3a8a; /* Cor azul primária */
+  --secondary-color: #3b82f6; /* Cor azul secundária */
+  --bg-color: #f3f4f6; /* Cor de fundo */
+  --card-bg: #ffffff; /* Cor dos cartões */
+  --text-color: #1f2937; /* Cor do texto */
+} /* Fim das variáveis */
+
+* { /* Aplicação global de regras */
+  box-sizing: border-box; /* Modelo de caixa */
+  margin: 0; /* Zera margens */
+  padding: 0; /* Zera espaçamentos */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografia */
+} /* Fim das regras globais */
+
+body { /* Corpo da página */
+  background-color: var(--bg-color); /* Aplica fundo */
+  color: var(--text-color); /* Aplica texto */
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Disposição vertical */
+  align-items: center; /* Alinhamento central */
+  min-height: 100vh; /* Altura da tela */
+} /* Fim do body */
+
+header { /* Cabeçalho */
+  background-color: var(--primary-color); /* Cor do cabeçalho */
+  color: white; /* Cor do texto no cabeçalho */
+  width: 100%; /* Largura completa */
+  padding: 20px; /* Preenchimento */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+} /* Fim do header */
+
+.header-content { /* Alinhamento interno do cabeçalho */
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Coluna */
+  align-items: center; /* Centralizado */
+  justify-content: center; /* Centralizado */
+  gap: 12px; /* Espaço entre itens */
+  max-width: 1200px; /* Largura máxima */
+  margin: 0 auto; /* Centralização do bloco */
+  text-align: center; /* Texto centralizado */
+} /* Fim da classe header-content */
+
+.header-logo { /* Estilo do logotipo */
+  width: 90px; /* Largura */
+  height: 90px; /* Altura */
+  object-fit: cover; /* Ajuste proporcional */
+  border-radius: 50%; /* Formato circular */
+  border: 3px solid #ffffff; /* Borda branca */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Sombra */
+} /* Fim do logotipo */
+
+.container { /* Contêineres de conteúdo */
+  width: 100%; /* Largura relativa */
+  max-width: 480px; /* Largura máxima */
+  margin: 30px 15px; /* Margem externa */
+  background-color: var(--card-bg); /* Fundo do cartão */
+  padding: 25px; /* Preenchimento interno */
+  border-radius: 12px; /* Borda arredondada */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); /* Sombra projetada */
+} /* Fim da classe container */
+
+.container-large { /* Variação para o boletim */
+  max-width: 750px; /* Maior largura para acomodar tabelas */
+} /* Fim do container grande */
+
+.form-group { /* Grupos do formulário */
+  margin-bottom: 15px; /* Margem inferior */
+} /* Fim do form-group */
+
+.checkbox-group { /* Grupo do checkbox */
+  display: flex; /* Flexbox */
+  align-items: center; /* Centralização alinhada */
+  gap: 8px; /* Espaçamento */
+} /* Fim do checkbox-group */
+
+.checkbox-group label { /* Label do checkbox */
+  margin-bottom: 0; /* Zera margem inferior */
+  font-weight: normal; /* Peso da fonte */
+  font-size: 14px; /* Tamanho da fonte */
+  cursor: pointer; /* Cursor de clique */
+} /* Fim do label checkbox */
+
+label { /* Rótulos genéricos */
+  display: block; /* Linha individual */
+  margin-bottom: 5px; /* Margem inferior */
+  font-weight: 600; /* Texto em negrito */
+} /* Fim dos rótulos */
+
+input[type="text"], 
+input[type="password"] { /* Entradas de texto e senha */
+  width: 100%; /* Largura completa */
+  padding: 10px; /* Espaçamento interno */
+  border: 1px solid #ccc; /* Borda cinza */
+  border-radius: 6px; /* Cantos arredondados */
+  font-size: 16px; /* Tamanho da fonte */
+} /* Fim dos campos de texto */
+
+.btn-primary { /* Botões principais */
+  width: 100%; /* Largura total */
+  padding: 12px; /* Preenchimento */
+  background-color: var(--secondary-color); /* Fundo azul */
+  color: white; /* Texto branco */
+  border: none; /* Sem borda */
+  border-radius: 6px; /* Cantos arredondados */
+  font-size: 16px; /* Tamanho da letra */
+  font-weight: bold; /* Peso em negrito */
+  cursor: pointer; /* Cursor de interatividade */
+  transition: background 0.2s; /* Transição de cor */
+} /* Fim do btn-primary */
+
+.btn-primary:hover { /* Hover do botão principal */
+  background-color: var(--primary-color); /* Cor azul escuro */
+} /* Fim do hover */
+
+.btn-secondary { /* Botões secundários */
+  background-color: #6b7280; /* Cor cinza */
+  color: white; /* Texto branco */
+  border: none; /* Sem borda */
+  border-radius: 6px; /* Cantos arredondados */
+  padding: 8px 12px; /* Espaçamento interno */
+  font-size: 14px; /* Tamanho da letra */
+  cursor: pointer; /* Cursor interativo */
+} /* Fim do btn-secondary */
+
+.btn-secondary:hover { /* Hover do botão secundário */
+  background-color: #4b5563; /* Cinza escuro */
+} /* Fim do hover secundário */
+
+.switch-text { /* Texto de alternância entre telas */
+  margin-top: 15px; /* Margem superior */
+  text-align: center; /* Alinhamento ao centro */
+  font-size: 14px; /* Tamanho da fonte */
+} /* Fim da classe switch-text */
+
+.btn-link { /* Botão estilo hyperlink */
+  background: none; /* Sem fundo */
+  border: none; /* Sem bordas */
+  color: var(--secondary-color); /* Cor azul */
+  font-weight: bold; /* Negrito */
+  cursor: pointer; /* Cursor de clique */
+  text-decoration: underline; /* Sublinhado */
+  padding: 0; /* Zera preenchimento */
+  font-size: 14px; /* Tamanho do texto */
+} /* Fim do btn-link */
+
+/* Portal do Aluno */
+#student-portal { /* Configurações da área do aluno */
+  display: none; /* Oculto por padrão */
+  text-align: center; /* Centralização do texto */
+} /* Fim da área do aluno */
+
+.profile-photo-container { /* Bloco do avatar */
+  margin: 20px 0; /* Margens verticais */
+  display: flex; /* Flexbox */
+  flex-direction: column; /* Coluna */
+  align-items: center; /* Alinhamento central */
+} /* Fim da foto de perfil */
+
+.profile-img { /* Imagem do avatar */
+  width: 140px; /* Largura */
+  height: 140px; /* Altura */
+  border-radius: 50%; /* Recorte em círculo */
+  object-fit: cover; /* Recorte proporcional */
+  border: 3px solid var(--secondary-color); /* Borda decorativa */
+  margin-bottom: 15px; /* Margem inferior */
+} /* Fim do avatar */
+
+.photo-actions { /* Controles de alteração de imagem */
+  display: flex; /* Flexbox */
+  gap: 10px; /* Espaço entre botões */
+  justify-content: center; /* Centralizado */
+  margin-bottom: 15px; /* Margem inferior */
+} /* Fim dos botões da foto */
+
+video { /* Exibição do vídeo da câmera */
+  width: 100%; /* Largura total relativa */
+  max-width: 280px; /* Limite de largura */
+  border-radius: 8px; /* Cantos arredondados */
+  margin-top: 10px; /* Margem superior */
+} /* Fim do vídeo */
+
+.student-info { /* Bloco com dados textuais do aluno */
+  text-align: left; /* Alinhamento à esquerda */
+  background-color: #f9fafb; /* Fundo cinza claro */
+  padding: 15px; /* Preenchimento interno */
+  border-radius: 8px; /* Borda arredondada */
+  margin-bottom: 20px; /* Margem inferior */
+} /* Fim da caixa de informações */
+
+.student-info p { /* Parágrafos informativos */
+  margin-bottom: 8px; /* Margem inferior */
+} /* Fim dos parágrafos de informação */
+
+/* Estilização das Tabelas e do Boletim */
+.table-responsive { /* Suporte a telas pequenas */
+  overflow-x: auto; /* Rolagem horizontal se necessário */
+} /* Fim do container de tabela */
+
+table { /* Estrutura da tabela */
+  width: 100%; /* Largura completa */
+  border-collapse: collapse; /* Bordas unificadas */
+  margin-top: 15px; /* Margem superior */
+} /* Fim da tabela */
+
+th, td { /* Células de dados e títulos */
+  border: 1px solid #e5e7eb; /* Borda suave */
+  padding: 10px; /* Preenchimento interno */
+  text-align: center; /* Centralização do conteúdo */
+} /* Fim do estilo das células */
+
+th { /* Cabeçalhos da tabela */
+  background-color: #f3f4f6; /* Fundo cinza suave */
+  font-weight: 600; /* Negrito médio */
+} /* Fim do cabeçalho */
+
+td:first-child, th:first-child { /* Primeira coluna (Matéria) */
+  text-align: left; /* Texto alinhado à esquerda */
+} /* Fim da primeira coluna */
+
+/* Cores indicativas de notas */
+.grade-red { /* Indicação de Nota Baixa/Reprovação */
+  color: #dc2626; /* Texto vermelho */
+  font-weight: bold; /* Em negrito */
+} /* Fim do estilo vermelho */
+
+.grade-yellow { /* Indicação de Recuperação */
+  color: #d97706; /* Texto amarelo/laranja */
+  font-weight: bold; /* Em negrito */
+} /* Fim do estilo amarelo */
+
+.grade-green { /* Indicação de Aprovação */
+  color: #16a34a; /* Texto verde */
+  font-weight: bold; /* Em negrito */
+} /* Fim do estilo verde */
